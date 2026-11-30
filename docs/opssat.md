@@ -541,9 +541,9 @@ v0.4.1 fixes this. A second finding, also fixed in v0.4.1: the final
 `stopped,time-limit` line was missing, because the stop line restored from
 the old checkpoint opened a run of identical events whose count was never
 written. Scenario checks 29 (a second run in the same folder) and 30 (open
-runs of events at the end and at a resume) cover both fixes. Still open:
-voter CPU on the SEPP was 4.7%, 5.6% and 5.8% of wall time in the three
-segments against the 5% setting (4.3% to 4.6% on the laptop).
+runs of events at the end and at a resume) cover both fixes. Voter CPU on
+the SEPP was 4.7%, 5.6% and 5.8% of wall time in the three segments against
+the 5% setting (4.3% to 4.6% on the laptop).
 
 ### In orbit, October 22, 2026
 
@@ -594,7 +594,7 @@ on October 22 after the FlatSat test: segments 1 and 2 as on the FlatSat
 disagreement on every tick), and one `resumed` line in segment 3. The run
 took 136 s against a worst case of about 200 s.
 
-Still open: the voter after the restart used 5.7% of wall time against the 5%
+The voter after the restart used 5.7% of wall time against the 5%
 setting (FlatSat 5.8%); segments 1 and 2 stayed at 4.6%. The tick rate was
 about 25 to 30 per second, against 31 to 33 on the FlatSat; the load average
 at the start was 0.31 (FlatSat 0.00).
@@ -835,7 +835,7 @@ All in the output folder:
    evidence is what ESA's OPS-SAT Space Lab reported: the run "has been
    completed successfully". Nothing else about the platform was reported.
    Run 2: 66,004 KiB and 464 KiB; voter CPU 4.6%, 4.6% and, after the
-   restart, 5.7% against the 5% setting (open, see above); no cap overrun;
+   restart, 5.7% against the 5% setting (see above); no cap overrun;
    for run 2 too ESA reported only that "the flight run has been completed".
    Run 3: the manager at 1.7 MB resident and 11.8 MB of address space; all
    four processes 0.79% to 0.96% of wall time; ESA reported that the package

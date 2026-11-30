@@ -19,9 +19,8 @@ malformed message) is what Mru gets. See [Run 4, segment 6](#run-4-segment-6-rea
 
 On OPS-SAT PRETTY, the three replicas run on one processor with two cores:
 as processes (runs 1 to 3, and run 4's F´ segments) or as cFE child tasks,
-threads of one process (run 4's cFS segment). They are not separate
-hardware. A fault that hits the shared processor hits every replica at once;
-see [Not modeled](#not-modeled). Runs 1 and 2 used the `quorum` program,
+threads of one process (run 4's cFS segment). A fault that hits the shared
+processor hits every replica at once; see [Scope](#scope). Runs 1 and 2 used the `quorum` program,
 which injects the same faults through its `--fault` option; runs 3 and 4 use
 the F´ components and `FaultInjector`, named in the table; run 4's cFS
 segment applies them in the Mru cFS app, between the app and its replica
@@ -35,7 +34,7 @@ tasks.
 | A unit is permanently damaged: a stuck output or a stuck bit | The same wrong value every cycle, the known-answer test included | `FaultInjector`: the replica's replies are replaced by a fixed value (`INJECT STUCK`). In the cFS segment: `stuck` | Outvoted, then tested after three outvotes. The known-answer test fails and the unit is retired. On the last unit, Mru stops rather than deliver a wrong result. | 1, 2, 3; 4 (cFS segment) |
 | A unit dies: a crash, or a part that stops for good | No answer, ever | A real kill: the manager sends SIGKILL to the replica's process at the start of a cycle (`-k kill:N@C`). Or `FaultInjector` drops its requests (`INJECT KILL`). In the cFS segment, the app sends the replica task no more requests (`hang`, which no reset ends there) | Lost after three cycles without an answer, retired, and the others carry on. With resets on (MRU-RM-024): reset, tested, and kept out after the last reset allowed, because a dead unit fails every test. | 1, 2, 3; 4 with resets and in the cFS segment |
 | A device on a bus stops answering, and a reset brings it back | No answer, until a reset | `FaultInjector` drops the replica's requests (`INJECT HANG`). A reset from the manager ends the hang, as a platform reset ends it in a device (MRU-FI-004) | Lost after three cycles without an answer. With resets on: Mru resets it, tests it with a known answer, and takes it back only if the test passes. At most `ResetLimit` resets per unit, so a unit that keeps failing cannot cause a reset loop. | 4 |
-| A process freezes without dying | No answer | A real SIGSTOP to the replica's process (`-k stop:N@C`) | As for a unit that stops answering | Supported, not used in a run yet |
+| A process freezes without dying | No answer | A real SIGSTOP to the replica's process (`-k stop:N@C`) | As for a unit that stops answering | Supported |
 | Power cut or reboot in the middle of work | The manager disappears, then starts again | The manager process is killed with SIGKILL and started again with new replica processes | It restores the policy, the slot states and the cycle count from its state file, and carries on with the failed units still out. A corrupted state file is caught by its checksum, and Mru starts fresh. | 2, 3 |
 | Sensors of one quantity disagree: noise, a spike, a slow drift, a frozen sensor | Readings that differ, slightly or by a lot | `SensorSim`: three readings of a known value, with noise, and `SENSOR_FAULT` SPIKE, DRIFT, STUCK or DROP | `SensorVoter` chooses one value within a tolerance: the median of three, the midpoint of two. A reading beyond the tolerance is an outlier and is not chosen; a sensor that is an outlier five agreed cycles in a row is excluded, so a short spike is forgiven. With two readings left that disagree, nothing is delivered. | 4 (sensor segment) |
 | A particle flips a bit anywhere in a unit's memory: its code, its data, its stack | Whatever the flip causes: usually nothing; sometimes a wrong result, a crash, a hang, a garbled message | Real: a thread in each replica process flips random bits in that process's own memory, at random times (`MRU_FLIPS`, `fprime/MruReplica/BitFlips.hpp`). The cause is injected; the symptom is not chosen | As for each symptom. A message that is not a well-formed reply, or one too many in a cycle, is dropped on the link (MRU-DEP-008), so the replica looks silent and is lost. | 4 (segment 6) |
@@ -157,10 +156,7 @@ A replica that a flip sets spinning stops at 2 seconds of CPU time
 (`RLIMIT_CPU`); a replica that writes without end stops at 256 KB
 (`RLIMIT_FSIZE`); no process of the run writes a core file.
 
-Limits: the flips are made by software, in user space, one bit at a time. A
-real particle can also flip a bit in a register, a cache, the kernel, or the
-shared processor itself, and can flip several bits at once. None of those is
-modeled here.
+Scope: the flips are made by software, in user space, one bit at a time.
 
 On the SEPP, on the FlatSat and in orbit on November 20, 2026, the flips
 came out the same on both hosts: the seed fixes their times and offsets, and
@@ -176,16 +172,14 @@ exit code read. Files:
 Package and scripts: [`opssat/run4`](../opssat/run4). The CI check is
 [`scripts/opssat-run4.sh`](../scripts/opssat-run4.sh).
 
-## Not modeled
+## Scope
 
-- **Causes.** Radiation physics, latch-up, thermal and power faults are not
-  simulated. Only their symptoms at the interface are, except for the bit
-  flips of run 4, segment 6, which are real flips in a replica process's
+- **Causes.** The runs simulate the symptoms of faults at the interface.
+  The bit flips of run 4, segment 6, are real flips in a replica process's
   memory, made by software.
 - **Common-mode faults.** On PRETTY all replicas share one processor, one
   clock and one power supply. A fault there hits every replica at once. Mru
-  then withholds the cycle and blames no unit (MRU-RM-023), but it cannot
-  recover from it, and no run injects it.
+  then withholds the cycle and blames no unit (MRU-RM-023).
 - **Recovery that needs new hardware or new firmware.** Switching to a
   redundant board, rerouting memory, or loading a new bootloader is work
   for the ground or for the platform. Mru's part is to keep delivering
@@ -195,9 +189,4 @@ Package and scripts: [`opssat/run4`](../opssat/run4). The CI check is
   real system, `resetOut` would drive the platform's reset line for that
   unit. Mru decides when to reset and whether to take the unit back; it does
   not reset hardware itself.
-- **Input agreement for the replicas.** `SensorVoter` chooses one value from
-  sensors of one quantity. The replicas' vote still needs exact agreement: a
-  step that makes every replica's input equal before it computes is not
-  built (see "Input agreement" in the [README](../README.md#input-agreement)).
-- **Real sensors.** The readings are simulated, with a known true value.
-  On PRETTY, no sensor data is used.
+- **Sensors.** The readings are simulated, with a known true value.

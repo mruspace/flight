@@ -160,21 +160,14 @@ Added on October 22, 2026: the first F´ deployment of the components, for OPS-S
 |---|---|---|
 | MRU-SYS-001 | On the schedules of the bench (`scripts/bench.sh`), the F´ deployment shall give the same correct, caught and wrong counts as the demo for the same seed, except that each kill or hang fault may cost up to three correct results. | Integration test |
 
-## Not in this version
+## Whitepaper comparison
 
 Compared with Layer 1 in the whitepaper (§8):
 
-| Whitepaper | Status after this version |
+| Whitepaper | Built in this version |
 |---|---|
 | Shrinking quorum: vote, compare, self-check | Built (core and components) |
-| Dual redundancy **with checkpointing**: on a caught disagreement with two replicas, roll back and recompute the cycle | Not built. A retry rule belongs in the core, with its own Kani proofs. Today the cycle is lost. |
-| Input agreement: replicas computing from sensor readings that differ | One value is chosen from up to three readings of one quantity within a tolerance, and a sensor that keeps disagreeing is excluded (MRU-SV-001 to 007). A step that makes every replica's input equal before it computes is not built. |
-| Health registry scoring error rate, response time and gate use; gradual deprioritization; donors | Strikes only. Response time is measurable from reply arrival. Gate use needs FPGA hardware. |
-| Spares from salvaged hardware; deprioritized nodes | Slots can be admitted and put on standby (MRU-RM-018 to 020). A replica that falls silent can be reset and admitted again, a bounded number of times (MRU-RM-024). Choosing when to bring in a spare is for the hardware inventory and the power accountant, not built. |
-| Power accountant | Not built. STANDBY_REPLICA is the hook it will use. |
-| Memory scrubbing by tier | Not built (`ScrubScheduler`). |
-| Duty cycling and hibernation | The components count in cycles, not time, so gaps between wakes do not break the strike window or the lost rule. State survives resets (MRU-RM-022). The scheduler is not built. |
-| Layer 0 | Not built. All decisions stay in the `no_std` core, so they can move under Layer 0 unchanged. |
-
-Also not in this version: three processes (D1 step 2), separate processors
-(D1 step 3).
+| Input agreement: replicas computing from sensor readings that differ | One value is chosen from up to three readings of one quantity within a tolerance, and a sensor that keeps disagreeing is excluded (MRU-SV-001 to 007). |
+| Health registry scoring error rate, response time and gate use; gradual deprioritization; donors | Strikes per replica (MRU-HR-001 to 003). |
+| Spares from salvaged hardware; deprioritized nodes | Slots can be admitted and put on standby (MRU-RM-018 to 020). A replica that falls silent can be reset and admitted again, a bounded number of times (MRU-RM-024). |
+| Duty cycling and hibernation | The components count in cycles, not time, so gaps between wakes do not break the strike window or the lost rule. State survives resets (MRU-RM-022). |

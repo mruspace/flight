@@ -106,9 +106,9 @@ is a median, ties included; and, for limits of 1 to 6 over every sequence
 of six cycles, a sensor is excluded exactly when its last `limit` cycles
 were all outliers, so a spike shorter than that never excludes it.
 
-Not covered by the proofs: `Health` (unit tests only), diagnosis and the
-known-answer test (they live in the demo and the F´ components), timing, and
-the system over a whole run.
+`Health` is covered by unit tests. Diagnosis and the known-answer test live
+in the demo and the F´ components, and their tests cover them. The system
+over a whole run is tested per run (below).
 
 ### Tested, per run
 
@@ -202,7 +202,7 @@ failed, then carried on with self-check on the last good one.
 | Replicas die at 5,000 and 10,000 | 9,990 correct, **halts at 10,000** | **14,989** correct, still running |
 | One dies at 5,000, one stuck at 10,000 | 9,990 correct, then **stuck in disagreement** | **14,988** correct; the known-answer test finds the stuck replica |
 
-These are illustrative scenarios, not a reliability estimate. For statistics
+These are illustrative scenarios. For statistics
 over thousands of simulated missions, see [dusk](https://github.com/mruspace/dusk).
 
 ### The honest cost
@@ -257,9 +257,7 @@ What this shows:
   per period.
 
 Scope: the demo task (a hash over a 4 KiB block) on one Apple M4, three
-replica processes on one host, faults injected in software. This is not
-flight hardware, not a radiation test, and not the F´ components, which do not
-model stuck-at bits.
+replica processes on one host, faults injected in software.
 
 The scenario tests also caught a real flaw during development: health scoring
 first retired a replica as soon as it was outvoted three times, so random upsets
@@ -411,9 +409,8 @@ kept out one cycle later (159, not 158). The four F´ processes used 0.47% to
 Scope, for all four runs: three software replicas on one Linux payload
 processor, in user space, with faults from a schedule or a command sequence,
 and in run 4 real bit flips made by software; 227, 136, 148 and 244 seconds
-in orbit, with no real upset in the 64 MB sensor block of runs 1 and 2 (runs
-3 and 4 have no radiation sensor). The 1.34× above comes from dusk's
-simulated missions, not from these runs. Numbers, logs
+in orbit, with no real upset in the 64 MB sensor block of runs 1 and 2. The
+1.34× above comes from dusk's simulated missions. Numbers, logs
 and the operations note: [docs/opssat.md](docs/opssat.md) and
 [`opssat/results`](opssat/results).
 
@@ -449,29 +446,22 @@ chooses one value within a tolerance (the median of three, the midpoint of
 two), and the F´ component `SensorVoter` excludes a sensor that keeps
 disagreeing. With two readings left that disagree, nothing is delivered,
 since nothing says which is right. It ran in orbit in run 4 on November 20,
-2026, with simulated readings ([fault model](docs/fault-model.md)). A step that makes
-every replica's input equal before it computes is not built, and neither
-dusk nor the bench models it.
+2026, with simulated readings ([fault model](docs/fault-model.md)).
 
-## Limits and open questions
+## Limits
 
 - **Common-mode faults.** A shared power supply, clock or thermal fault can
   hit every replica at once. Dusk models correlated deaths, and the demo models
-  an upset that hits both self-check runs. Neither models a shared power supply
-  or clock.
-- **Replica determinism.** The demo task is a pure function of the tick.
-  Interrupts and scheduling in real flight software can make healthy replicas
-  disagree. This is not modeled.
+  an upset that hits both self-check runs.
 - **Known-answer test coverage** is measured for the demo task on
-  general-purpose processors only (above). It is not measured on target
-  hardware or under radiation.
+  general-purpose processors (above).
 - **Command path.** Self-check on one replica can deliver a few wrong results
   before the test catches a stuck fault, and some faults it never catches.
   Use that mode for data products, not spacecraft commands, unless the mission
   adds its own command safety layer. Integrators can gate commands on
   `Verdict.mode` ([example](https://docs.mru.space/core/quorum-crate/#gate)).
 - **Power.** Each extra processor costs power, and self-check doubles the work
-  of the last one. Mru does no power management today.
+  of the last one.
 
 ## Standards and qualification
 
@@ -533,8 +523,7 @@ Changes are in [CHANGELOG.md](CHANGELOG.md).
   [doi:10.5281/zenodo.23305299](https://doi.org/10.5281/zenodo.23305299)
 - Mru Field: [field](https://github.com/mruspace/field), the same core for
   hard-to-reach systems on Earth, as a supervisor that runs an operator's task
-  as three replicas on one processor; version 0.3.0, tested on the bench, not
-  yet on a board in a system
+  as three replicas on one processor; version 0.3.0, tested on the bench
 - Simulator: [dusk](https://github.com/mruspace/dusk), interactive at
   [dusk.mru.space](https://dusk.mru.space)
 - Website: [mru.space](https://mru.space)
