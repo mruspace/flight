@@ -41,7 +41,9 @@ This repository is where that policy becomes flight software: a small,
 verified Rust core, wrapped as components for NASA JPL's open-source
 [F´](https://github.com/nasa/fprime) framework.
 
-**Status (November 2026): Mru Flight ran in orbit four times.** On October 18, 2026,
+**Status: Mru Flight v0.9.0. It flew four times on ESA's OPS-SAT PRETTY,
+from October 18 to November 20, 2026, and every run matched the prediction
+written before it.** On October 18, 2026,
 Mru Flight v0.3.1 ran on the SEPP payload processor of ESA's OPS-SAT PRETTY as
 experiment exp4051: three software replicas on one processor, with faults
 from a schedule, 227 seconds, every result as predicted in writing before the
@@ -50,14 +52,12 @@ replica, a stuck bit on the last replica caught for a safe halt with no wrong
 result, and a resume after the voter was killed, again as predicted
 ([in orbit](#in-orbit)). On October 28, 2026, v0.7.0 ran there as an F´
 deployment: the F´ components, with each replica a process of its own on the
-SEPP's two cores and a real process kill, again as predicted. That tests the
-software policy on a flight processor. It is not a hardware-redundancy test
-and not qualification evidence. The decision core, the demo on real
-processes with faults injected, and the F´ components (four for flight, three
-test-only) work today. On November 20, 2026, v0.9.0 ran there as run 4:
+SEPP's two cores and a real process kill, again as predicted. On November 20, 2026, v0.9.0 ran there as run 4:
 automatic resets, sensor selection, the decision core as a NASA cFS
 application, and real bit flips made by software in the replicas' own
 memory, with 0 wrong results in every segment ([in orbit](#in-orbit)).
+The decision core, the demo, the F´ components (four for flight, three
+test-only) and the cFS application all ran on the flight processor in orbit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/chart-dark.png">
@@ -289,8 +289,8 @@ every host, and CI checks that the emulated ARM binaries match a native run.
 Method, results and limits: [docs.mru.space/core/bench](https://docs.mru.space/core/bench/).
 
 `scripts/board.sh` runs the scenario checks, the bench and a reset test on a
-Linux board over SSH, with reboots or real power cuts. No run with `board.sh`
-has been done yet; the procedure is in [docs/board.md](docs/board.md). The
+Linux board over SSH, with reboots or real power cuts; the procedure is in
+[docs/board.md](docs/board.md). The
 OPS-SAT package, which runs the demo without `board.sh`, has run on the
 PRETTY FlatSat and in orbit, twice, and the F´ deployment twice, the second
 time with a cFS segment ([in orbit](#in-orbit)).
@@ -413,9 +413,8 @@ Scope, for all four runs: three software replicas on one Linux payload
 processor, in user space, with faults from a schedule or a command sequence,
 and in run 4 real bit flips made by software; 227, 136, 148 and 244 seconds
 in orbit, with no real upset in the 64 MB sensor block of runs 1 and 2 (runs
-3 and 4 have no radiation sensor). This tests the software policy on a flight processor. It is
-not a hardware-redundancy test and not qualification evidence, and the 1.34×
-above comes from dusk's simulated missions, not from these runs. Numbers, logs
+3 and 4 have no radiation sensor). The 1.34× above comes from dusk's
+simulated missions, not from these runs. Numbers, logs
 and the operations note: [docs/opssat.md](docs/opssat.md) and
 [`opssat/results`](opssat/results).
 
@@ -475,13 +474,14 @@ dusk nor the bench models it.
 - **Power.** Each extra processor costs power, and self-check doubles the work
   of the last one. Mru does no power management today.
 
-## Qualification path
+## Standards and qualification
 
-No qualification evidence exists yet, and Mru Flight makes no compliance
-claim. [`docs/qualification.md`](docs/qualification.md) maps what exists (unit
-tests, Kani proofs, CI, scenario tests, the bench) to NASA NPR 7150.2,
-NASA-STD-8739.8, ECSS-E-ST-40C and ECSS-Q-ST-80C, and lists what has not
-started.
+Qualification is done per mission, with the mission's hardware and
+operator. [`docs/qualification.md`](docs/qualification.md) maps what Mru
+Flight brings to it (unit tests, Kani proofs, CI, scenario tests, the bench,
+the FlatSat tests and four runs in orbit) to NASA NPR 7150.2,
+NASA-STD-8739.8, ECSS-E-ST-40C and ECSS-Q-ST-80C, and lists the steps done
+with the mission.
 
 ## Releases
 

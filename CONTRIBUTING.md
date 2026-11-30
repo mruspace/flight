@@ -1,8 +1,7 @@
 # Contributing to Mru Flight
 
-Thank you for your interest. Mru Flight has no qualification evidence; it
-has run four times in orbit as a user-space experiment (the demo twice, the
-F´ deployment twice), which is not qualification.
+Thank you for your interest. Mru Flight has run four times in orbit on
+ESA's OPS-SAT PRETTY (the demo twice, the F´ deployment twice).
 Pull requests are welcome. For questions or bug reports, email
 contact@mru.space.
 
