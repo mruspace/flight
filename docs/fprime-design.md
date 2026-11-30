@@ -60,9 +60,6 @@ involved.
    this way on one Linux processor. Built on October 22, 2026: `MruQuorum` and
    `MruReplica`, over Unix socket pairs, the replicas pinned to the SEPP's two
    cores ([design](fprime-design-fpp.md#version-2-mruquorum-and-mrureplica)).
-3. **Separate processors.** The same deployments on separate boards of the
-   hardware-in-the-loop bench, then on flight hardware with independent
-   processors.
 
 ## What carries over unchanged
 

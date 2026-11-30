@@ -237,7 +237,7 @@ What this shows:
   answer. A stuck-at-0 bit on the input is invisible by construction, because
   the test input is 0. (54 of those 64 missed input faults changed nothing in
   these short runs, only because the ticks never set those bits. In a longer
-  mission they would.) A second test input would close most of this gap.
+  mission they would.)
 - **A missed stuck-at bit keeps delivering wrong results.** For a stuck bit in
   the result, about half of all later results are wrong, and nothing flags
   them.
@@ -523,7 +523,7 @@ Changes are in [CHANGELOG.md](CHANGELOG.md).
   [doi:10.5281/zenodo.23305299](https://doi.org/10.5281/zenodo.23305299)
 - Mru Field: [field](https://github.com/mruspace/field), the same core for
   hard-to-reach systems on Earth, as a supervisor that runs an operator's task
-  as three replicas on one processor; version 0.3.0, tested on the bench
+  as three replicas on one processor; version 0.4.0
 - Simulator: [dusk](https://github.com/mruspace/dusk), interactive at
   [dusk.mru.space](https://dusk.mru.space)
 - Website: [mru.space](https://mru.space)

@@ -57,9 +57,7 @@ Optionally, the voter also holds a **radiation sensor**: a block of memory
 fixed interval. Every bit found flipped is logged with its location and
 repaired.
 
-## Scope and limits of the experiment
-
-**What it shows**
+## What the experiment shows
 
 - The shrinking quorum's decisions and the operations behavior on real flight
   hardware: stepping down as replicas are lost, retiring a stuck replica,
@@ -71,21 +69,6 @@ repaired.
 - From run 3: the same decisions inside a real F´ deployment, with each
   replica a process of its own on the SEPP's two cores and a real process
   kill.
-
-**What it does not show**
-
-- **Hardware independence.** All three replicas run on one processor, so a
-  fault that affects the processor itself (a latch-up, a reset) affects all of
-  them. The experiment tests the software policy.
-- **A reliability estimate.** With a few megabytes of working memory in low
-  Earth orbit, real upsets in the replicas will be rare, so the main evidence
-  comes from the injected faults. Real upsets are a bonus. For statistics over
-  thousands of simulated missions, see dusk. The 227-second run in orbit on
-  October 18, 2026, found no real flip in the 64 MB sensor block, only the
-  injected self-test.
-- **Upsets behind error correction.** If the platform memory has error
-  correction, the sensor will report few or no flips. That is a valid result:
-  it measures what the software actually sees.
 
 ## What it touches
 

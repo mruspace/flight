@@ -25,7 +25,7 @@ Each has a recommended answer. The requirements below assume it.
 
 | # | Decision | Recommended | Why |
 |---|---|---|---|
-| D1 | Where replicas run first | One deployment, three `ReplicaHost` threads | Step 1 of fprime-design.md. Fastest way to validate the logic in F´. Three processes and separate processors follow with the same components. |
+| D1 | Where replicas run first | One deployment, three `ReplicaHost` threads | Step 1 of fprime-design.md. Fastest way to validate the logic in F´. Step 2 runs three processes with the same components. |
 | D2 | What drives a cycle | An F´ rate group calls `RedundancyManager` once per cycle | Deadline-driven work, as in F´ reference deployments. One result per cycle, as one tick in the demo. |
 | D3 | When a replica that does not answer is absent | A reply that has not arrived by the next cycle is absent for its cycle. Three missed cycles in a row mark the replica lost. Changed on 2026-10-22 by MRU-RM-023: a cycle that closes late does not count as a miss. | Bounded and deterministic. The demo uses a reply timeout; in F´ the cycle is the clock. The change: on one processor the manager and the replicas share the clock, so a late manager or a starved processor looked like three dead replicas (found in CI, 2026-10-22). |
 | D4 | Health as its own component | Yes: `HealthRegistry`, passive, called by `RedundancyManager` | As in fprime-design.md. It complements F´'s `Svc.Health`, which finds silent components but not wrong answers. |
