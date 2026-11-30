@@ -237,8 +237,7 @@ What this shows:
   answer. A stuck-at-0 bit on the input is invisible by construction, because
   the test input is 0. (54 of those 64 missed input faults changed nothing in
   these short runs, only because the ticks never set those bits. In a longer
-  mission they would.) A second test input would close most of this gap. It is
-  planned, not built.
+  mission they would.) A second test input would close most of this gap.
 - **A missed stuck-at bit keeps delivering wrong results.** For a stuck bit in
   the result, about half of all later results are wrong, and nothing flags
   them.
@@ -490,7 +489,7 @@ Tagged releases are on the
 binaries for 64-bit and 32-bit ARM Linux and x86_64 Linux, and `SHA256SUMS`.
 Changes are in [CHANGELOG.md](CHANGELOG.md).
 
-## Roadmap
+## What is built
 
 1. **F´ components**: `RedundancyManager`, `HealthRegistry`, `ReplicaHost`,
    `SensorVoter`, and the test-only `FaultInjector`, `RunRecorder` and
@@ -500,14 +499,13 @@ Changes are in [CHANGELOG.md](CHANGELOG.md).
    processes, puts each replica in a process of its own on the SEPP's two
    cores, linked through F´'s GenericHub, with a real kill. Both are built for
    OPS-SAT PRETTY's processor and ran full length in ESA's experiment
-   environment; the second ran in orbit on October 28 and November 20, 2026. Next:
-   `PowerAccountant` and `ScrubScheduler`.
+   environment; the second ran in orbit on October 28 and November 20, 2026.
 2. **Measurements on representative processors**: static ARM Linux binaries are
    built and tested in CI under emulation. The 32-bit ARM binary ran on the
    SEPP, the flight processor of OPS-SAT PRETTY, on the FlatSat and in orbit
    (v0.3.1 and v0.4.0, October 2026), and the F´ deployment there too
    (v0.7.0, October 28, 2026), and the F´ deployment with the cFS
-   application (v0.9.0, November 20, 2026). Next: real boards on the bench.
+   application (v0.9.0, November 20, 2026).
 3. **Hardware-in-the-loop bench**: real boards with injected faults (bit flips,
    resets, power cuts). The scripts and the procedure are ready
    ([docs/board.md](docs/board.md)).
@@ -523,10 +521,10 @@ Changes are in [CHANGELOG.md](CHANGELOG.md).
    with simulated faults, and real bit flips made by software, with 0 wrong
    results in every segment. All four matched the written prediction
    ([operations note](docs/opssat.md),
-   [fault model](docs/fault-model.md#run-4-flown-november-20-2026)). Next:
-   independent processors, on boards on the bench.
-5. **On Earth**: the same software on an unattended ocean node, proposed for an
-   EMSO ERIC observatory test.
+   [fault model](docs/fault-model.md#run-4-flown-november-20-2026)).
+5. **On Earth**: the same decision core runs in
+   [Mru Field](https://github.com/mruspace/field), the supervisor for
+   hard-to-reach systems on Earth.
 
 ## Related
 

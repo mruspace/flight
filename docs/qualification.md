@@ -38,12 +38,7 @@ These steps depend on the mission's requirements, hardware and operator:
 - Independent verification and validation.
 - Hardware-in-the-loop testing on the mission's processors, with resets and power cuts. The scripts are ready (`scripts/board.sh`, [docs/board.md](board.md)).
 - Radiation testing on the mission's hardware. Run 4 on November 20, 2026 tested the response to 173 real bit flips made by software in the replicas' memory.
-
-## Planned in this repository
-
-- Structural coverage measurement (statement, decision, MC/DC).
-- A coding standard and a check that the code meets it.
-- A qualification plan for the Rust toolchain (compiler, `core` library, Kani).
+- Structural coverage (statement, decision, MC/DC), the coding standard and tool qualification (compiler, `core` library, Kani), to the mission's software class.
 
 ## Questions
 

@@ -169,7 +169,7 @@ Compared with Layer 1 in the whitepaper (§8):
 | Shrinking quorum: vote, compare, self-check | Built (core and components) |
 | Dual redundancy **with checkpointing**: on a caught disagreement with two replicas, roll back and recompute the cycle | Not built. A retry rule belongs in the core, with its own Kani proofs. Today the cycle is lost. |
 | Input agreement: replicas computing from sensor readings that differ | One value is chosen from up to three readings of one quantity within a tolerance, and a sensor that keeps disagreeing is excluded (MRU-SV-001 to 007). A step that makes every replica's input equal before it computes is not built. |
-| Health registry scoring error rate, response time and gate use; gradual deprioritization; donors | Strikes only. Response time is measurable from reply arrival and comes next. Gate use needs FPGA hardware. |
+| Health registry scoring error rate, response time and gate use; gradual deprioritization; donors | Strikes only. Response time is measurable from reply arrival. Gate use needs FPGA hardware. |
 | Spares from salvaged hardware; deprioritized nodes | Slots can be admitted and put on standby (MRU-RM-018 to 020). A replica that falls silent can be reset and admitted again, a bounded number of times (MRU-RM-024). Choosing when to bring in a spare is for the hardware inventory and the power accountant, not built. |
 | Power accountant | Not built. STANDBY_REPLICA is the hook it will use. |
 | Memory scrubbing by tier | Not built (`ScrubScheduler`). |
