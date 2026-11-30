@@ -76,9 +76,7 @@ repaired.
 
 - **Hardware independence.** All three replicas run on one processor, so a
   fault that affects the processor itself (a latch-up, a reset) affects all of
-  them. The experiment tests the software policy, not hardware redundancy.
-  That comes next, on separate boards of the ground bench and, later, on
-  hardware with independent processors.
+  them. The experiment tests the software policy.
 - **A reliability estimate.** With a few megabytes of working memory in low
   Earth orbit, real upsets in the replicas will be rare, so the main evidence
   comes from the injected faults. Real upsets are a bonus. For statistics over

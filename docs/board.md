@@ -96,8 +96,7 @@ reboot.
 
 - They show the shrinking quorum's decisions, recovery from resets and power
   cuts, timing and footprint on target-class processors.
-- The three replicas still share one processor. Separate processors, one per
-  replica, are the next step of the bench.
+- The three replicas share one processor.
 - It is not a radiation test. Upsets are still injected. A beam test (for
   example RADNEXT) or a long flight record gives real upsets; the OPS-SAT runs
   of October 18 and 22, 2026 (227 and 136 seconds) saw none.
