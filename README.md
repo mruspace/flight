@@ -112,9 +112,9 @@ over a whole run is tested per run (below).
 
 ### Tested, per run
 
-**Never less than fixed TMR over a whole run** is tested, not proved. The
-proof above does not carry over, because the shrinking quorum retires replicas
-that fixed TMR keeps. It is checked by `scripts/scenarios.sh` over ten seeds
+**Never less than fixed TMR over a whole run** is measured. The shrinking
+quorum retires replicas that fixed TMR keeps, so whole runs have their own
+tests. It is checked by `scripts/scenarios.sh` over ten seeds
 (kill faults only), by the bench (150 run pairs on five fault schedules, none
 below fixed TMR), and in [dusk](https://github.com/mruspace/dusk) over 10,000
 simulated missions, where it holds by construction.
