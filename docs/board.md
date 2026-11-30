@@ -1,19 +1,15 @@
 # Bench on a board
 
 How to run the Layer 1 bench on a target-class board, with resets and power
-cuts. Today the bench runs on general-purpose processors (see
-[docs.mru.space/core/bench](https://docs.mru.space/core/bench/)). The same
-bench on a target-class board, with its results published, moves Layer 1 from
-Prototype to Bench-tested on the
-[architecture status page](https://docs.mru.space/concepts/architecture/).
+cuts. The bench runs on general-purpose processors (see
+[docs.mru.space/core/bench](https://docs.mru.space/core/bench/)).
 
-No run with `board.sh` has been done yet. This note is the procedure. The
-OPS-SAT packages, which run without this bench, have run on the SEPP of ESA's
-OPS-SAT PRETTY, on the FlatSat on October 16, 21 and 28 and November 20,
-2026, and in orbit on October 18, 22 and 28 and November 20, 2026
-([opssat.md](opssat.md)). Those runs had no board resets or power cuts; runs
-2 and 3 killed and restarted the voter or manager process, and run 4 killed
-and restarted replica processes, in user space.
+This note is the procedure. The OPS-SAT packages, which run without this
+bench, have run on the SEPP of ESA's OPS-SAT PRETTY, on the FlatSat on
+October 16, 21 and 28 and November 20, 2026, and in orbit on October 18, 22
+and 28 and November 20, 2026 ([opssat.md](opssat.md)). Runs 2 and 3 killed
+and restarted the voter or manager process, and run 4 killed and restarted
+replica processes, in user space.
 
 ## Which board
 
@@ -23,8 +19,7 @@ ran in October 2026, is built on an Altera Cyclone V SoC: a dual-core ARM
 Cortex-A9 at 800 MHz with an FPGA and 1 GB of memory, running Linux 4.9
 ([ESA](https://www.esa.int/Enabling_Support/Operations/OPS-SAT),
 [opssat.md](opssat.md)).
-A Cyclone V SoC development board that runs Linux is the closest match, and
-its FPGA also serves later Layer 0 work.
+A Cyclone V SoC development board that runs Linux is the closest match.
 
 Any ARM Cortex-A board that runs Linux can run the bench. Use the static binary
 that matches it:
@@ -92,11 +87,10 @@ results, the halt, the last correct result and the detection line. The scenario
 checks test the same thing on every change, with `kill -9` in place of a
 reboot.
 
-## What the board results show, and what they do not
+## What the board results show
 
 - They show the shrinking quorum's decisions, recovery from resets and power
   cuts, timing and footprint on target-class processors.
 - The three replicas share one processor.
-- It is not a radiation test. Upsets are still injected. A beam test (for
-  example RADNEXT) or a long flight record gives real upsets; the OPS-SAT runs
-  of October 18 and 22, 2026 (227 and 136 seconds) saw none.
+- Upsets are injected. The OPS-SAT runs of October 18 and 22, 2026 (227 and
+  136 seconds) saw no real upset.

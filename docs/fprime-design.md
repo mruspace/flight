@@ -6,8 +6,7 @@ How the `quorum` crate and the demo map onto NASA JPL's
 built in [`fprime/`](../fprime), with the C interface
 [`quorum-ffi`](../quorum-ffi). Their requirements are in
 [fprime-requirements.md](fprime-requirements.md), the design and results in
-[fprime-design-fpp.md](fprime-design-fpp.md). `PowerAccountant` and
-`ScrubScheduler` are not started.
+[fprime-design-fpp.md](fprime-design-fpp.md).
 
 ## Principle: a verified Rust core inside thin F´ components
 
@@ -36,8 +35,6 @@ involved.
 | `HealthRegistry` | Passive | Keeps strikes per replica, triggers known-answer tests, clears or retires replicas. Complements F´'s ping-based `Svc.Health`, which detects silent components but not wrong answers. | `Health` in `quorum`; known-answer tests in `demo` |
 | `ReplicaHost` | Active (one per replica) | Runs the payload task for one replica and answers known-answer tests. | the `--replica` process in `demo` |
 | `FaultInjector` | Passive, test builds only | Applies scheduled or random faults on command: stop a replica, corrupt a result, make a replica stuck. Used on the ground bench. The OPS-SAT run of October 2026 used the demo's fault options instead. | fault options in `demo` |
-| `PowerAccountant` | Passive | Every subsystem asks before it spends energy; budgets shrink as power declines. | not started |
-| `ScrubScheduler` | Active | Memory scrubbing by priority tier. | not started |
 
 ## Interfaces of `RedundancyManager`
 
@@ -63,9 +60,6 @@ involved.
    this way on one Linux processor. Built on October 22, 2026: `MruQuorum` and
    `MruReplica`, over Unix socket pairs, the replicas pinned to the SEPP's two
    cores ([design](fprime-design-fpp.md#version-2-mruquorum-and-mrureplica)).
-3. **Separate processors.** The same deployments on separate boards of the
-   hardware-in-the-loop bench, then on flight hardware with independent
-   processors.
 
 ## What carries over unchanged
 
