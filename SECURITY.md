@@ -8,9 +8,10 @@ email.
 
 ## Scope
 
-Mru Flight has no qualification evidence. It has run four times in orbit (the
-demo twice, the F´ deployment twice), as a user-space experiment on ESA's
-OPS-SAT PRETTY (October 2026); that is not qualification. Do not use it to control anything that can cause harm.
+Mru Flight has run four times in orbit (the demo twice, the F´ deployment
+twice) on ESA's OPS-SAT PRETTY, from October 18 to November 20, 2026. A
+mission qualifies it with its own hardware and operator before it controls
+anything that can cause harm.
 
 In scope:
 

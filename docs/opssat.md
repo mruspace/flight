@@ -20,10 +20,10 @@ and in orbit on October 28, 2026, at 09:13 UTC. Run 4, the package
 in orbit on November 20, 2026, at 20:28 UTC: automatic resets, sensor
 selection and a cFS application with simulated faults, and real bit flips
 made by software. Each orbit run matched the
-prediction written to ESA before the run (numbers below). Scope: three software replicas on one Linux payload
+prediction written to ESA before the run (numbers below). Run 4 was the last
+run on PRETTY. Setup: three software replicas on one Linux payload
 processor, in user space, with faults from a schedule (and in run 4, real
-bit flips made by software). Not a
-hardware-redundancy test, and not qualification evidence.
+bit flips made by software).
 
 A note for the OPS-SAT Space Lab team: what the experiment does on the
 satellite, what it touches, its limits, how to start and stop it, what it sends
@@ -242,8 +242,7 @@ all four F´ processes 0.47% to 1.41% in orbit (FlatSat: 0.25% to 0.57% and
 Scope: the F´ components and the cFS application, three replicas on the two
 cores of one Linux payload processor, in user space. Segments 1 to 5
 simulate each fault at its symptom; segment 6 makes real bit flips in
-software, one bit at a time, in user space. Not a hardware-redundancy test,
-not radiation, and not qualification evidence.
+software, one bit at a time, in user space.
 
 ### Run 3 (v0.7.0, the F´ deployment, flown October 28, 2026)
 
@@ -441,9 +440,7 @@ was 0.07, as on the FlatSat.
 
 Scope: the F´ components in a real F´ deployment, three replica processes on
 the two cores of one Linux payload processor, in user space, with faults from
-a command sequence and a real process kill by the manager. Not a
-hardware-redundancy test, not a platform reset, and not qualification
-evidence. The run 3 package has no radiation sensor.
+a command sequence and a real process kill by the manager. The run 3 package has no radiation sensor.
 
 ### Run 2 (v0.4.0, flown October 22, 2026)
 
@@ -605,9 +602,8 @@ about 25 to 30 per second, against 31 to 33 on the FlatSat; the load average
 at the start was 0.31 (FlatSat 0.00).
 
 Scope, as for run 1: three software replicas on one Linux payload processor,
-in user space, with faults from a schedule and a kill by our own script. Not
-a hardware-redundancy test, not a platform reset, and not qualification
-evidence. No real upset in either orbit run.
+in user space, with faults from a schedule and a kill by our own script. No
+real upset in either orbit run.
 
 ### Run 1 (v0.3.1, flown October 18, 2026)
 
@@ -758,8 +754,7 @@ past it, so a run ends within a few milliseconds of the cap.
 
 Scope: three software replicas on one Linux payload processor, in user space,
 with faults from a schedule. The run tests the software policy on the flight
-processor, not hardware redundancy, and it is not qualification evidence.
-With no real upset in 227 seconds it calibrates nothing about the radiation
+processor. With no real upset in 227 seconds it calibrates nothing about the radiation
 environment; the 1.34× figure in the README comes from dusk's 10,000
 simulated missions, not from this run.
 
