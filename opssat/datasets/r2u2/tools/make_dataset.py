@@ -307,6 +307,47 @@ def consistency():
     save_answers(d / "answers.csv", out)
 
 
+def mystery():
+    """Run 4, segment 1 (resets on), as the manager saw it: no injector
+    events, so the trace shows the responses, not the faults behind them.
+    Its answer key is not in this folder."""
+    d = DATASET / "mystery"
+    d.mkdir(exist_ok=True)
+    summary = (RUN4 / "summary-reset.txt").read_text()
+    cycles = int(re.search(r"cycles=(\d+)", summary).group(1))
+    kinds = {
+        "ReplicaRetired": ("lost", r"Replica (\d) retired \(LOST.* at cycle (\d+)"),
+        "ReplicaReset": ("reset", r"Replica (\d) reset .* at cycle (\d+)"),
+        "AdmitRequested": ("test", r"Admitting replica (\d) at cycle (\d+)"),
+        "ReplicaAdmitted": ("admitted", r"Replica (\d) admitted at cycle (\d+)"),
+        "AdmitFailed": ("refused", r"Replica (\d) not admitted .* at cycle (\d+)"),
+        "ResetsExhausted": ("kept_out", r"Replica (\d) kept out at cycle (\d+)"),
+    }
+    ev, disagree, withheld, mode_at = set(), set(), set(), {}
+    for name, text in fprime_events(RUN4 / "events-reset.txt"):
+        if name in kinds:
+            sig, pat = kinds[name]
+            m = re.match(pat, text)
+            if not m:
+                raise SystemExit(f"unexpected {name}: {text}")
+            ev.add((sig, int(m.group(1)), int(m.group(2))))
+        elif name == "DisagreementCaught":
+            disagree.add(int(re.search(r"at cycle (\d+)", text).group(1)))
+        elif name == "CycleWithheld":
+            withheld.add(int(re.match(r"Cycle (\d+) withheld", text).group(1)))
+        elif name == "ModeChanged":
+            m = re.match(r"Mode \w+ \((\d)\) -> \w+ \((\d)\) at cycle (\d+)", text)
+            mode_at[int(m.group(3))] = int(m.group(2))
+    sigs = [k[0] for k in kinds.values()]
+    header = ["cycle"] + [f"{sig}{r}" for sig in sigs for r in range(3)] + ["disagree", "withheld", "mode"]
+    rows, mode = [], 0
+    for c in range(1, cycles + 1):
+        mode = mode_at.get(c, mode)
+        rows.append([c] + [int((sig, r, c) in ev) for sig in sigs for r in range(3)]
+                    + [int(c in disagree), int(c in withheld), mode])
+    write_trace(d / "trace.csv", header, rows)
+
+
 def main():
     rows = run4()
     ranges(rows)
@@ -314,6 +355,7 @@ def main():
     relationships(rows)
     control_sequences()
     consistency()
+    mystery()
     print("written:", ", ".join(sorted(str(p.relative_to(DATASET)) for p in DATASET.rglob("*.csv"))))
 
 

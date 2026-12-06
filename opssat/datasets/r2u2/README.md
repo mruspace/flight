@@ -10,14 +10,17 @@ There are five exercises, one for each runtime pattern in a VSTTE 2016
 paper on specification ([reference](#reference)): Ranges, Rates, Relationships, Control
 Sequences and Consistency Checks. Each has R2U2 traces, a reference
 specification, R2U2's verdicts for it, and an answer key in a separate file,
-so the traces also work as exercises: find the faults first, then check.
+so the traces also work as exercises: find the faults first, then check. A
+sixth trace, the [mystery trace](#the-mystery-trace), has no answer key in
+this folder.
 
 ## What the data is
 
 - **Every fault was injected on purpose, by software, on a schedule** written
   before each run. None came from radiation or a hardware failure.
-- **Runs 1 to 3** (exercises 4 and 5): the traces are the event records the
-  satellite sent down, expanded to one row per tick or cycle.
+- **Runs 1 to 3** (exercises 4 and 5) **and run 4, segment 1** (the mystery
+  trace): the traces are the event records the satellite sent down, expanded
+  to one row per tick or cycle.
 - **Run 4 sensors** (exercises 1 to 3): three simulated sensors ran on the
   satellite's processor. The satellite sent down their event log, not every
   reading. The readings are deterministic, so
@@ -76,6 +79,22 @@ The signals, in short:
 [`sources/run4-sensors.csv`](sources/run4-sensors.csv) is the full rebuilt
 run 4 trace, with the true value per cycle.
 
+## The mystery trace
+
+[`mystery/trace.csv`](mystery/trace.csv) is run 4, segment 1 (399 cycles of
+100 ms), as Mru's manager saw it: what it noticed and what it did, not the
+faults behind it. Each signal is 1 in the cycle of the event: per replica
+(0 to 2), `lost` (silent for too long), `reset`, `test` (a known-answer test
+before taking it back), `admitted`, `refused` (the test failed) and
+`kept_out` (no resets left); then `disagree`, `withheld` (a cycle that
+delivered no result) and `mode` (0 vote, 1 compare, 2 self-check).
+
+The task: more than one fault hit this run, of more than one kind. Which
+replicas, when, and what kind? Write specs for the reset protocol (lost,
+reset, test, then admitted or refused) and find where it does not end in
+"admitted". There is no reference spec and no answer key in this folder;
+teachers can ask for the key at contact@mru.space.
+
 ## Run it
 
 You need Python 3.10 or later, Make and a C99 compiler. The verdicts here
@@ -122,7 +141,40 @@ PASS: every labeled fault flagged in its window; no false verdict outside one
 ```
 
 R2U2's Rust monitor (`r2u2_cli` 4.2.4, built from `monitors/rust/r2u2_cli`
-at the same commit) gives the same verdicts on all eight traces.
+at the same commit) gives the same verdicts on all eight exercise traces.
+
+To grade a spec of your own, give the exercise and your file. Any formula
+of your spec can flag a fault:
+
+```sh
+python3 tools/check.py --r2u2 $R2U2 --exercise 1-ranges --spec my-spec.c2po
+```
+
+It prints, for each fault, the first cycle your spec flags it and the first
+cycle the reference spec does, then every false alarm (a false verdict
+outside all labeled faults).
+
+## Questions to try
+
+1. **Ranges.** The range check flags the spike at cycle 60, but the drift
+   only from cycle 162, 42 cycles after it starts. Write a spec that catches
+   the drift sooner, with no false alarms. How narrow can `LOW` and `HIGH`
+   be before noise alone gives a false verdict?
+2. **Rates.** Why do the step formulas start `prev` at 20000 and not at 0?
+   The noise of a reading takes one of 101 values: how likely are 5 equal
+   readings in a row by chance, and how many would you ask for?
+3. **Relationships.** From cycle 279 Mru delivers no value. Why can no spec
+   over `s0` to `s2` alone say which sensor is wrong from then on? Write a
+   spec for Mru's own output: whenever it delivers a value, at least two
+   sensors are within `TOL` of it. Does Mru ever break it?
+4. **Control sequences.** Fixed TMR breaks one rule from cycle 120. Which
+   one, and what does the shrinking quorum do instead? Add a rule that the
+   mode never goes back to an earlier one: does it hold in both traces?
+5. **Consistency checks.** In `trace-run1-tmr.csv`, replica 1 is stuck from
+   tick 120, but the first false verdict comes at tick 240. Why, and what
+   would the trace need for a spec to see it at tick 120? `resolved` fails
+   in fixed TMR and never in the shrinking quorum: what does the shrinking
+   quorum do within 3 ticks that fixed TMR does not?
 
 ## The run 4 sensor readings
 
@@ -162,7 +214,8 @@ rebuilt readings give the same delivered value in all 399 cycles and the
 same 131 event lines.
 
 [`tools/make_dataset.py`](tools/make_dataset.py) writes every trace and
-answer key from the rebuild and the records in `opssat/results`.
+answer key in this folder from the rebuild and the records in
+`opssat/results`.
 
 ## Reference
 
@@ -174,8 +227,21 @@ Verified Software: Theories, Tools, and Experiments (VSTTE)*, volume 9971 of
 Lecture Notes in Computer Science, pages 1 to 19, Springer, 2016.
 [doi:10.1007/978-3-319-48869-1_2](https://doi.org/10.1007/978-3-319-48869-1_2)
 
-R2U2: [github.com/R2U2/r2u2](https://github.com/R2U2/r2u2) (Apache-2.0 or
-MIT).
+R2U2 ([github.com/R2U2/r2u2](https://github.com/R2U2/r2u2), Apache-2.0 or
+MIT). Its authors ask users to cite:
+
+Chris Johannsen, Phillip Jones, Brian Kempa, Kristin Yvonne Rozier and Pei
+Zhang. "R2U2 Version 3.0: Re-Imagining a Toolchain for Specification,
+Resource Estimation, and Optimized Observer Generation for Runtime
+Verification in Hardware and Software." In *Computer Aided Verification
+(CAV 2023)*, pages 483 to 497, Springer, 2023.
+[doi:10.1007/978-3-031-37709-9_23](https://doi.org/10.1007/978-3-031-37709-9_23)
+
+Alexis Aurandt, Phillip H. Jones and Kristin Yvonne Rozier. "Towards a Safe,
+Verified Runtime Monitor for Embedded Systems: R2U2 in Embedded Rust." In
+*Proceedings of the 17th NASA Formal Methods Symposium (NFM 2025)*, Lecture
+Notes in Computer Science, Springer, 2025.
+[Extended version](https://temporallogic.org/research/R2U2Rust/R2U2_Rust_Extended.pdf)
 
 ## License
 
