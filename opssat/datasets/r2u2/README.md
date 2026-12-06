@@ -10,17 +10,19 @@ There are five exercises, one for each runtime pattern in a VSTTE 2016
 paper on specification ([reference](#reference)): Ranges, Rates, Relationships, Control
 Sequences and Consistency Checks. Each has R2U2 traces, a reference
 specification, R2U2's verdicts for it, and an answer key in a separate file,
-so the traces also work as exercises: find the faults first, then check. A
-sixth trace, the [mystery trace](#the-mystery-trace), has no answer key in
-this folder.
+so the traces also work as exercises: find the faults first, then check.
+Two [mystery traces](#the-mystery-traces) have no answer key in this folder.
 
 ## What the data is
 
 - **Every fault was injected on purpose, by software, on a schedule** written
   before each run. None came from radiation or a hardware failure.
-- **Runs 1 to 3** (exercises 4 and 5) **and run 4, segment 1** (the mystery
-  trace): the traces are the event records the satellite sent down, expanded
-  to one row per tick or cycle.
+- **Runs 1 to 3** (exercises 4 and 5) **and run 4, segment 1** (the flown
+  mystery trace): the traces are the event records the satellite sent down,
+  expanded to one row per tick or cycle.
+- **The bench mystery trace** is the one trace that did not fly: a run of
+  Mru Flight's demo program on a laptop, with a fault schedule that is not
+  published ([below](#the-mystery-traces)).
 - **Run 4 sensors** (exercises 1 to 3): three simulated sensors ran on the
   satellite's processor. The satellite sent down their event log, not every
   reading. The readings are deterministic, so
@@ -79,21 +81,34 @@ The signals, in short:
 [`sources/run4-sensors.csv`](sources/run4-sensors.csv) is the full rebuilt
 run 4 trace, with the true value per cycle.
 
-## The mystery trace
+## The mystery traces
 
-[`mystery/trace.csv`](mystery/trace.csv) is run 4, segment 1 (399 cycles of
-100 ms), as Mru's manager saw it: what it noticed and what it did, not the
-faults behind it. Each signal is 1 in the cycle of the event: per replica
-(0 to 2), `lost` (silent for too long), `reset`, `test` (a known-answer test
-before taking it back), `admitted`, `refused` (the test failed) and
-`kept_out` (no resets left); then `disagree`, `withheld` (a cycle that
-delivered no result) and `mode` (0 vote, 1 compare, 2 self-check).
+Neither has a reference spec or an answer key in this folder. Teachers can
+ask for the keys at contact@mru.space.
 
-The task: more than one fault hit this run, of more than one kind. Which
-replicas, when, and what kind? Write specs for the reset protocol (lost,
-reset, test, then admitted or refused) and find where it does not end in
-"admitted". There is no reference spec and no answer key in this folder;
-teachers can ask for the key at contact@mru.space.
+**[`mystery/trace-flown.csv`](mystery/trace-flown.csv)** (practice) is run
+4, segment 1 (399 cycles of 100 ms), as Mru's manager saw it: what it
+noticed and what it did, not the faults behind it. Each signal is 1 in the
+cycle of the event: per replica (0 to 2), `lost` (silent for too long),
+`reset`, `test` (a known-answer test before taking it back), `admitted`,
+`refused` (the test failed) and `kept_out` (no resets left); then
+`disagree`, `withheld` (a cycle that delivered no result) and `mode` (0
+vote, 1 compare, 2 self-check). More than one fault hit this segment, of
+more than one kind: which replicas, when, and what kind? Write specs for the
+reset protocol (lost, reset, test, then admitted or refused) and find where
+it does not end in "admitted". This segment is described elsewhere in this
+repository, so its answers can be looked up.
+
+**[`mystery/trace-bench.csv`](mystery/trace-bench.csv)** (hard) did not
+fly. It is 12,000 consecutive ticks from a run of Mru Flight's demo program
+(v0.9.0) on a laptop: three replicas under fixed TMR, with faults from a
+schedule and a random seed that are not published. Ticks count from the
+start of the excerpt. The signals are those of exercise 5: `outvoted0` to
+`outvoted2` and `disagree` are 1 in the tick of the event, and `live0` to
+`live2` are 0 from the tick a copy is lost. Faults of more than one kind hit
+this run. For each one: which replica, what kind (transient, intermittent or
+permanent), and from which tick? When two copies disagree, which one is
+wrong?
 
 ## Run it
 

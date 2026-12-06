@@ -345,7 +345,7 @@ def mystery():
         mode = mode_at.get(c, mode)
         rows.append([c] + [int((sig, r, c) in ev) for sig in sigs for r in range(3)]
                     + [int(c in disagree), int(c in withheld), mode])
-    write_trace(d / "trace.csv", header, rows)
+    write_trace(d / "trace-flown.csv", header, rows)
 
 
 def main():
