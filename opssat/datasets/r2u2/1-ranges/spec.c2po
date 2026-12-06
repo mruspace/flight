@@ -1,0 +1,16 @@
+-- Ranges: each reading stays inside the quantity's plausible range.
+-- The true value runs from 200.00 to 220.00 (20000 to 22000 in hundredths);
+-- LOW and HIGH add 5.00 on each side. Verdict IDs: range0 0, range1 1,
+-- range2 2.
+
+INPUT
+    s0, s1, s2: int;
+
+DEFINE
+    LOW := 19500;
+    HIGH := 22500;
+
+FTSPEC
+    range0: s0 >= LOW && s0 <= HIGH;
+    range1: s1 >= LOW && s1 <= HIGH;
+    range2: s2 >= LOW && s2 <= HIGH;

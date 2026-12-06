@@ -1,0 +1,15 @@
+-- Consistency checks: copies of one computation give the same output.
+-- A live copy is never outvoted; the copies never disagree with no
+-- majority; and a disagreement is resolved within 3 ticks.
+-- Verdict IDs: agree0 0, agree1 1, agree2 2, no_split 3, resolved 4.
+
+INPUT
+    outvoted0, outvoted1, outvoted2, disagree: bool;
+    live0, live1, live2: bool;
+
+FTSPEC
+    agree0: live0 -> !outvoted0;
+    agree1: live1 -> !outvoted1;
+    agree2: live2 -> !outvoted2;
+    no_split: !disagree;
+    resolved: disagree -> F[0,3] !disagree;

@@ -1,0 +1,20 @@
+-- Control sequences: an event follows another within a bound.
+-- Each event signal is 1 in the cycle of the event only. A stuck fault or a
+-- killed process is followed by that replica's retirement within 5 cycles;
+-- every retirement changes the mode in the next cycle; replica 1 is retired
+-- only after a known-answer test in the 2 cycles before.
+-- Verdict IDs: retire_stuck 0, retire_killed 1, mode_follows 2,
+-- test_first 3.
+
+INPUT
+    corrupt2, stuck1, killed0, kat1: bool;
+    retire0, retire1, retire2: bool;
+    mode: int;
+
+FTSPEC
+    retire_stuck: stuck1 -> F[0,5] retire1;
+    retire_killed: killed0 -> F[0,5] retire0;
+    mode_follows: (retire0 || retire1 || retire2) -> F[1,1] (mode != prev(0, mode));
+
+PTSPEC
+    test_first: retire1 -> O[0,2] kat1;

@@ -1,0 +1,17 @@
+-- Relationships: three sensors of one quantity agree within a tolerance.
+-- TOL is the tolerance Mru's sensor voting used in this run (2.00). The
+-- last formula watches Mru's own output: whether it delivered a value.
+-- Verdict IDs: agree01 0, agree02 1, agree12 2, delivered 3.
+
+INPUT
+    s0, s1, s2, delivered: int;
+    delivered_valid: bool;
+
+DEFINE
+    TOL := 200;
+
+FTSPEC
+    agree01: abs(s0 - s1) <= TOL;
+    agree02: abs(s0 - s2) <= TOL;
+    agree12: abs(s1 - s2) <= TOL;
+    delivered: delivered_valid;

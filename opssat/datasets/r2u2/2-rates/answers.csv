@@ -1,0 +1,3 @@
+trace,id,kind,fault,signal,start_cycle,end_cycle,start_step,end_step,flagged_by,lag,source,note
+trace.csv,1,injected,spike +50.00 for 3 cycles,s1,60,62,59,61,1,1,opssat/run4/sensor.seq,"too fast up at cycle 60 and down at cycle 63, the cycle after it ends"
+trace.csv,2,injected,stuck: frozen at its cycle 260 reading,s0,260,399,259,398,2,0,opssat/run4/sensor.seq,active to the end of the trace
