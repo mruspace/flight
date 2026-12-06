@@ -10,6 +10,7 @@ opssat/toGround/
 !opssat/results/**/*.csv
 # The OPS-SAT fault dataset for runtime verification
 !opssat/datasets/**/*.csv
+opssat/datasets/**/spec.bin
 # F´ deployment builds (opssat/fprime/build.sh)
 opssat/fprime/dist/
 opssat/fprime/dist-native/

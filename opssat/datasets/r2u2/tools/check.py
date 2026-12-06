@@ -50,6 +50,7 @@ def check_labels(trace, verdicts, answers):
     for a in rows:
         ids = [int(x) for x in a["flagged_by"].split(";") if x]
         if not ids:
+            print(f"  answer {a['id']:>2} {a['signal']:<16} no formula is due to flag it ({a['note']})")
             continue
         lo, hi = int(a["start_step"]), int(a["end_step"]) + int(a["lag"])
         windows.append((ids, lo, hi))
@@ -67,7 +68,8 @@ def check_labels(trace, verdicts, answers):
             false += 1
             if not any(f in ids and lo <= s <= hi for ids, lo, hi in windows):
                 errors.append(f"false verdict from formula {f} at step {s}: no fault there")
-    print(f"  {false} false verdicts, all inside labeled windows" if not errors else "")
+    if not errors:
+        print(f"  {false} false verdict{'' if false == 1 else 's'}, all inside labeled windows")
     return errors
 
 

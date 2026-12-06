@@ -90,16 +90,19 @@ make -C r2u2/monitors/c
 R2U2=$PWD/r2u2
 ```
 
-Then, from this folder, one exercise:
+Then, in the same shell, go to this folder (`opssat/datasets/r2u2` in a
+clone of [mruspace/flight](https://github.com/mruspace/flight)) and run one
+exercise:
 
 ```sh
-python3 $R2U2/compiler/c2po.py --booleanizer --trace 1-ranges/trace.csv \
+python3 $R2U2/compiler/c2po.py -q --booleanizer --trace 1-ranges/trace.csv \
     --spec 1-ranges/spec.c2po --output spec.bin
 $R2U2/monitors/c/build/r2u2 spec.bin 1-ranges/trace.csv
 ```
 
-The output has one verdict per line, `formula:step,T` or `formula:step,F`;
-R2U2 prints only the last step of a run of equal verdicts.
+The output has one verdict per line, `formula:step,T` or `formula:step,F`.
+A line covers every step of that formula after its previous line, so one
+line can stand for a run of equal verdicts.
 
 All five at once: [`tools/check.py`](tools/check.py) compiles every
 specification, runs R2U2 on every trace, compares the output with the
