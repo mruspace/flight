@@ -42,7 +42,7 @@ cycle of the run, so a verdict at step s is about cycle s + 1.
 | Exercise | Pattern | Source | Traces | Faults labeled |
 |---|---|---|---|---|
 | [1-ranges](1-ranges) | A reading stays in its plausible range | Run 4, segment 4, cycles 1 to 259 | `trace.csv`: 3 sensors, 259 rows | 2 |
-| [2-rates](2-rates) | A reading changes neither too fast nor not at all | Run 4, segment 4, cycles 1 to 399 | `trace.csv`: 2 sensors, 399 rows | 2 |
+| [2-rates](2-rates) | Value changes stay within realistic bounds (here: a jump, and a reading that stops changing) | Run 4, segment 4, cycles 1 to 399 | `trace.csv`: 2 sensors, 399 rows | 2 |
 | [3-relationships](3-relationships) | Three sensors of one quantity agree within a tolerance | Run 4, segment 4, cycles 1 to 399 | `trace.csv`: 3 sensors and Mru's delivered value, 399 rows | 3, and 2 stretches where Mru delivered no value |
 | [4-control-sequences](4-control-sequences) | An event follows another within a bound | Run 3 (F´ deployment), segments 1 and 2 | `trace.csv`: shrinking quorum, 449 cycles; `trace-tmr.csv`: fixed TMR, 349 cycles | 3 per trace |
 | [5-consistency](5-consistency) | Copies of one computation give the same output | Run 2, segments 1 and 2; run 1, fixed TMR | `trace.csv`: run 2 shrinking quorum, 1,281 ticks; `trace-tmr.csv`: run 2 fixed TMR, 750 ticks; `trace-run1-tmr.csv`: run 1 fixed TMR, 4,500 ticks | 5, 4 and 4 |
@@ -239,7 +239,7 @@ The five patterns are from:
 Kristin Yvonne Rozier. "Specification: The Biggest Bottleneck in Formal
 Methods and Autonomy." In *Proceedings of the 8th Working Conference on
 Verified Software: Theories, Tools, and Experiments (VSTTE)*, volume 9971 of
-Lecture Notes in Computer Science, pages 1 to 19, Springer, 2016.
+Lecture Notes in Computer Science, pages 8 to 26, Springer, 2016.
 [doi:10.1007/978-3-319-48869-1_2](https://doi.org/10.1007/978-3-319-48869-1_2)
 
 R2U2 ([github.com/R2U2/r2u2](https://github.com/R2U2/r2u2), Apache-2.0 or

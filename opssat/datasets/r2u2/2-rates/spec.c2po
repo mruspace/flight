@@ -1,4 +1,5 @@
--- Rates: a reading changes neither too fast nor not at all.
+-- Rates: value changes stay within realistic bounds. Here: no jump between
+-- cycles, and no reading that stops changing.
 -- The true value moves 0.10 per cycle and each reading has noise of up to
 -- 0.50, so a step of more than 5.00 between cycles is too fast (prev starts
 -- at the bottom of the range, 200.00). Noise makes five equal readings in a
