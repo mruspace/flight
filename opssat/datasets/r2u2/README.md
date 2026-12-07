@@ -87,8 +87,7 @@ run 4 trace, with the true value per cycle.
 
 ## The mystery traces
 
-Neither has a reference spec or an answer key in this folder. Teachers can
-ask for the keys at contact@mru.space.
+Neither has a reference spec or an answer key in this folder.
 
 **[`mystery/trace-flown.csv`](mystery/trace-flown.csv)** (practice) is run
 4, segment 1 (399 cycles of 100 ms), as Mru's manager saw it: what it
