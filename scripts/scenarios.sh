@@ -208,13 +208,24 @@ fi
 #     2026-10-16), so one event past the checkpoint is planted in the log and
 #     must be gone after the resume. A checkpoint from another run is refused.
 dir=$(mktemp -d)
-set -- --policy shrink --ticks 12000 --seed 2 --upset-rate 0.01 --cpu-percent 60 \
+set -- --policy shrink --ticks 12000 --seed 2 --upset-rate 0.01 --cpu-percent 20 \
     --fault kill:0@3000 --fault kill:1@5000 --fault stuck:2@9000
 want=$("$Q" "$@" | sed -n '2p;5p')
 "$Q" "$@" --checkpoint "$dir/cp" --log "$dir/log.csv" >/dev/null &
 pid=$!
-sleep 1
-kill -KILL "$pid"
+# Kill it mid-run, once a checkpoint past both kills is on disk. A fixed
+# sleep raced the run: on a fast host it finished first and kill found no
+# process (ubuntu-24.04-arm, 2026-12-06). The 20% CPU share (timing only, not
+# results) makes the run last about a second on any host.
+n=0
+while :; do
+    t=$(sed -n 's/^tick=//p' "$dir/cp" 2>/dev/null || true)
+    if [ -n "$t" ] && [ "$t" -ge 5500 ]; then break; fi
+    n=$((n + 1))
+    if [ "$n" -ge 2000 ]; then break; fi
+    sleep 0.01
+done
+kill -KILL "$pid" 2>/dev/null || true
 wait "$pid" 2>/dev/null || true
 sleep 0.3
 cp_tick=$(sed -n 's/^tick=//p' "$dir/cp")
