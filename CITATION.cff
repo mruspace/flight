@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use Mru Flight, please cite it as below."
-title: "Mru Flight: Onboard Software That Keeps a Spacecraft Working as Its Computers Fail"
+title: "Mru Flight: Onboard Software That Keeps a Spacecraft Working as Its Processors Fail"
 type: software
 authors:
   - family-names: Binns
@@ -26,6 +26,14 @@ references:
         given-names: Will
     year: 2026
     doi: 10.5281/zenodo.23305299
+  - type: data
+    title: "OPS-SAT fault dataset for runtime verification"
+    authors:
+      - family-names: Binns
+        given-names: Will
+    version: "1.0"
+    year: 2026
+    doi: 10.5281/zenodo.24947161
   - type: software
     title: "dusk: A Monte Carlo of Redundancy Policies on Hardware That Only Ever Decays"
     authors:
