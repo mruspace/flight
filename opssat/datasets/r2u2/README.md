@@ -269,7 +269,12 @@ Notes in Computer Science, Springer, 2025.
 The data (the traces, answer keys, verdicts and `sources/`) is under
 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). The code (`tools/`
 and the `spec.c2po` files) is under Apache-2.0, like the rest of this
-repository ([LICENSE](../../../LICENSE)). To cite the dataset, use the
-repository's [CITATION.cff](../../../CITATION.cff).
+repository ([LICENSE](../../../LICENSE)).
+
+To cite the dataset: Will Binns, "OPS-SAT fault dataset for runtime
+verification", version 1.0, Zenodo, 2026,
+[doi:10.5281/zenodo.24947161](https://doi.org/10.5281/zenodo.24947161). The
+archived copy is this folder at commit
+[`394b3b6`](https://github.com/mruspace/flight/tree/394b3b68330a114076f97a459b751bf37d601bb8/opssat/datasets/r2u2).
 
 Contact: contact@mru.space
