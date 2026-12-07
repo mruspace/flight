@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use Mru Flight, please cite it as below."
-title: "Mru Flight: Onboard Software That Keeps a Spacecraft Working as Its Computers Fail"
+title: "Mru Flight: Onboard Software That Keeps a Spacecraft Working as Its Processors Fail"
 type: software
 authors:
   - family-names: Binns
