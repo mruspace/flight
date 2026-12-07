@@ -1,0 +1,6 @@
+trace,id,kind,fault,signal,start_cycle,end_cycle,start_step,end_step,flagged_by,lag,source,note
+trace.csv,1,injected,spike +50.00 for 3 cycles,s1,60,62,59,61,0;2,0,opssat/run4/sensor.seq,
+trace.csv,2,injected,drift +40.00 over 200 cycles,s2,120,399,119,398,1;2,0,opssat/run4/sensor.seq,active to the end of the trace
+trace.csv,3,injected,stuck: frozen at its cycle 260 reading,s0,260,399,259,398,0,0,opssat/run4/sensor.seq,active to the end of the trace; s0 and s2 already disagree from the drift
+trace.csv,4,response,Mru delivered no value: the two sensors left disagree,delivered_valid,279,281,278,280,3,0,events-sensor.txt (SensorsDisagree) and the rebuild,
+trace.csv,5,response,Mru delivered no value: the two sensors left disagree,delivered_valid,283,399,282,398,3,0,events-sensor.txt (SensorsDisagree) and the rebuild,

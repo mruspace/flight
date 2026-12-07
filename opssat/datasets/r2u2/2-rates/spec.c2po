@@ -1,0 +1,21 @@
+-- Rates: value changes stay within realistic bounds. Here: no jump between
+-- cycles, and no reading that stops changing.
+-- The true value moves 0.10 per cycle and each reading has noise of up to
+-- 0.50, so a step of more than 5.00 between cycles is too fast (prev starts
+-- at the bottom of the range, 200.00). Noise makes five equal readings in a
+-- row next to impossible, so that is a reading that stopped moving.
+-- Verdict IDs: step0 0, step1 1, moving0 2, moving1 3.
+
+INPUT
+    s0, s1: int;
+
+DEFINE
+    MAX_STEP := 500;
+
+FTSPEC
+    step0: abs(s0 - prev(20000, s0)) <= MAX_STEP;
+    step1: abs(s1 - prev(20000, s1)) <= MAX_STEP;
+
+PTSPEC
+    moving0: !(H[0,4] (s0 == prev(0, s0)));
+    moving1: !(H[0,4] (s1 == prev(0, s1)));

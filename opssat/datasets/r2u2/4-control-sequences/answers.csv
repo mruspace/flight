@@ -1,0 +1,7 @@
+trace,id,kind,fault,signal,start_cycle,end_cycle,start_step,end_step,flagged_by,lag,source,note
+trace.csv,1,injected,one bit flip in replica 2's computation,corrupt2,60,60,59,59,,0,run 3 events-shrink.txt,"outvoted once by the other two; no retirement is due, so no rule fails"
+trace.csv,2,injected,replica 1 returns the same wrong value,stuck1,120,449,119,448,,0,run 3 events-shrink.txt,known-answer test and retirement at cycle 122
+trace.csv,3,injected,replica 0's process killed (SIGKILL),killed0,240,449,239,448,,0,run 3 run-info.txt (kill_cycle) and run 3 events-shrink.txt,lost and retired at cycle 242
+trace-tmr.csv,4,injected,one bit flip in replica 2's computation,corrupt2,60,60,59,59,,0,run 3 events-tmr.txt,"outvoted once by the other two; no retirement is due, so no rule fails"
+trace-tmr.csv,5,injected,replica 1 returns the same wrong value,stuck1,120,349,119,348,0,0,run 3 events-tmr.txt,fixed TMR keeps voting with it and never retires it
+trace-tmr.csv,6,injected,replica 0's process killed (SIGKILL),killed0,240,349,239,348,,0,run 3 run-info.txt (kill_cycle) and run 3 events-tmr.txt,lost and retired at cycle 242
