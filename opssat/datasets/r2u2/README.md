@@ -53,13 +53,17 @@ Each exercise folder has:
   `# name,name,...` and one row per cycle or tick.
 - `spec.c2po`: a reference specification in C2PO, with the formula IDs in
   its comments.
-- `expected-verdicts.txt` (one per trace): the output of the R2U2 C monitor
-  for that specification and trace.
-- `answers.csv`: the answer key, one row per fault: the trace, the fault,
-  the signal it shows in, its first and last cycle and step, the formula IDs
-  of the reference specification that flag it, the source file and a note.
-  A fault that the reference specification has no reason to flag (for
-  example a hang in a consistency check) has no formula IDs.
+- `expected-verdicts.txt` (one per trace, named after it: `trace-tmr.csv`
+  has `expected-verdicts-tmr.txt`): the output of the R2U2 C monitor for that
+  specification and trace.
+- `answers.csv`: the answer key, one row per fault. Columns: `trace`; `id`;
+  `kind` (`injected`, or `response` for what Mru did); `fault`; `signal`
+  (where it shows); `start_cycle`, `end_cycle` and the same as R2U2 steps
+  (`start_step`, `end_step`); `flagged_by` (the formula IDs of the reference
+  specification that flag it); `lag` (steps after `end_step` in which a flag
+  still counts, 1 for the spike's step back down in exercise 2, else 0);
+  `source`; `note`. A fault that the reference specification has no reason
+  to flag (for example a hang in a consistency check) has no formula IDs.
 
 The signals, in short:
 
@@ -140,10 +144,10 @@ line can stand for a run of equal verdicts.
 
 All five at once: [`tools/check.py`](tools/check.py) compiles every
 specification, runs R2U2 on every trace, compares the output with the
-`expected-verdicts` files, and checks every answer key: each labeled fault
-gets a false verdict from its formulas between its first step and its last
-(plus one step for the spike's step back down in exercise 2), and no false
-verdict falls outside a labeled fault.
+`expected-verdicts` files, and checks every answer key: each fault that
+the reference specification is due to flag (a row with `flagged_by`) gets a
+false verdict from those formulas between its first step and its last (plus
+`lag`), and no false verdict falls outside a labeled fault.
 
 ```sh
 python3 tools/check.py --r2u2 $R2U2
@@ -152,22 +156,24 @@ python3 tools/check.py --r2u2 $R2U2
 The last line it prints:
 
 ```
-PASS: every labeled fault flagged in its window; no false verdict outside one
+PASS: every fault the reference spec is due to flag is flagged in its window; no false verdict outside one
 ```
 
 R2U2's Rust monitor (`r2u2_cli` 4.2.4, built from `monitors/rust/r2u2_cli`
 at the same commit) gives the same verdicts on all eight exercise traces.
 
-To grade a spec of your own, give the exercise and your file. Any formula
-of your spec can flag a fault:
+To grade a spec of your own, give the exercise and your file (its path from
+this folder):
 
 ```sh
 python3 tools/check.py --r2u2 $R2U2 --exercise 1-ranges --spec my-spec.c2po
 ```
 
-It prints, for each fault, the first cycle your spec flags it and the first
-cycle the reference spec does, then every false alarm (a false verdict
-outside all labeled faults).
+It prints, for each fault, the first cycle your spec flags it, which of
+your formulas did, and the first cycle the reference spec does; then every
+false alarm (a false verdict outside all labeled faults). A fault counts as
+flagged when any of your formulas is false in its window, even one written
+for another fault, so check that the formulas named are the ones you meant.
 
 ## Questions to try
 
@@ -178,8 +184,9 @@ outside all labeled faults).
 2. **Rates.** Why do the step formulas start `prev` at 20000 and not at 0?
    The noise of a reading takes one of 101 values: how likely are 5 equal
    readings in a row by chance, and how many would you ask for?
-3. **Relationships.** From cycle 279 Mru delivers no value. Why can no spec
-   over `s0` to `s2` alone say which sensor is wrong from then on? Write a
+3. **Relationships.** From cycle 279 on, Mru delivers a value in only one
+   cycle (282). Why can no spec over `s0` to `s2` alone say which sensor is
+   wrong from then on? Write a
    spec for Mru's own output: whenever it delivers a value, at least two
    sensors are within `TOL` of it. Does Mru ever break it?
 4. **Control sequences.** Fixed TMR breaks one rule from cycle 120. Which

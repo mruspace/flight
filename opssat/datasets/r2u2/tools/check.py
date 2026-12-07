@@ -5,8 +5,9 @@ For each trace of each exercise: compile spec.c2po with C2PO, run the R2U2
 C monitor, and compare its output with the expected-verdicts file. Then check
 the answer key:
 
-1. every row with a flagged_by list gets a false verdict from one of those
-   formulas between its start_step and end_step + lag;
+1. every row with a flagged_by list (a fault the reference spec is due to
+   flag) gets a false verdict from one of those formulas between its
+   start_step and end_step + lag;
 2. every false verdict lies inside such a row's window: no false verdict on
    a clean stretch.
 
@@ -98,6 +99,11 @@ def first_flags(verdicts, lo, hi, ids=None):
     return min(steps) if steps else None
 
 
+def flagging(verdicts, lo, hi):
+    """IDs of the formulas with a false verdict in steps lo to hi."""
+    return sorted(f for f, v in verdicts.items() if any(not ok and lo <= s <= hi for s, ok in v.items()))
+
+
 def grade(c2po, monitor, ex, mine, tmp):
     d = DATASET / ex
     with open(d / "answers.csv") as f:
@@ -120,7 +126,9 @@ def grade(c2po, monitor, ex, mine, tmp):
             yours = first_flags(out, lo, hi)
             theirs = first_flags(ref, lo, hi, ids) if ids else None
             fmt = lambda s: "not flagged" if s is None else f"cycle {s + 1}"
-            print(f"  fault {a['id']:>2} {a['signal']:<16} yours: {fmt(yours):<12} reference: {fmt(theirs)}")
+            by = flagging(out, lo, hi)
+            which = f" (formulas {', '.join(map(str, by))})" if by else ""
+            print(f"  fault {a['id']:>2} {a['signal']:<16} yours: {fmt(yours) + which:<28} reference: {fmt(theirs)}")
             if ids and yours is None:
                 missed += 1
         bad = sorted({s for v in out.values() for s, ok in v.items()
@@ -145,6 +153,8 @@ def main():
     if a.exercise or a.spec:
         if not (a.exercise and a.spec):
             ap.error("--exercise and --spec go together")
+        if not Path(a.spec).is_file():
+            ap.error(f"no such spec file: {a.spec}")
         with tempfile.TemporaryDirectory() as tmp:
             return grade(c2po, monitor, a.exercise, Path(a.spec).resolve(), tmp)
     errors = []
@@ -170,7 +180,7 @@ def main():
         for e in errors:
             print("  " + e)
         return 1
-    print("\nPASS: every labeled fault flagged in its window; no false verdict outside one")
+    print("\nPASS: every fault the reference spec is due to flag is flagged in its window; no false verdict outside one")
     return 0
 
 
