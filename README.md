@@ -42,8 +42,8 @@ verified Rust core, wrapped as components for NASA JPL's open-source
 [F´](https://github.com/nasa/fprime) framework.
 
 **Status: Mru Flight v0.9.0. It flew four times on ESA's OPS-SAT PRETTY,
-from October 18 to November 20, 2026, and every run matched the prediction
-written before it.** On October 18, 2026,
+from October 18 to November 20, 2026, and each run matched the prediction
+written before it, except for one event in run 4 that came a cycle late.** On October 18, 2026,
 Mru Flight v0.3.1 ran on the SEPP payload processor of ESA's OPS-SAT PRETTY as
 experiment exp4051: three software replicas on one processor, with faults
 from a schedule, 227 seconds, every result as predicted in writing before the
@@ -509,7 +509,8 @@ Changes are in [CHANGELOG.md](CHANGELOG.md).
    with a real kill and a restore from the manager's state file. Run 4 flew
    on November 20, 2026: automatic resets, sensor selection and the cFS app
    with simulated faults, and real bit flips made by software, with 0 wrong
-   results in every segment. All four matched the written prediction
+   results in every segment. The runs matched the written predictions, except
+   for one event in run 4 that came a cycle late
    ([operations note](docs/opssat.md),
    [fault model](docs/fault-model.md#run-4-flown-november-20-2026)).
 5. **On Earth**: the same decision core runs in
