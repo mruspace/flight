@@ -20,7 +20,8 @@ and in orbit on October 28, 2026, at 09:13 UTC. Run 4, the package
 in orbit on November 20, 2026, at 20:28 UTC: automatic resets, sensor
 selection and a cFS application with simulated faults, and real bit flips
 made by software. Each orbit run matched the
-prediction written to ESA before the run (numbers below). Run 4 was the last
+prediction written to ESA before the run, except that in run 4 replica 2 was
+kept out one cycle later (159, not 158; numbers below). Run 4 was the last
 run on PRETTY. Setup: three software replicas on one Linux payload
 processor, in user space, with faults from a schedule (and in run 4, real
 bit flips made by software).
